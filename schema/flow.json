@@ -10,7 +10,14 @@
       "properties": {
         "relationship-unique-id": {
           "type": "string",
-          "description": "Unique identifier for the relationship in the architecture"
+          "minLength": 1,
+          "if": {
+            "pattern": "#"
+          },
+          "then": {
+            "$ref": "core.json#/defs/calm-ref"
+          },
+          "description": "Unique identifier for the relationship in the architecture, or a reference (<document-reference>#<unique-id>) to a relationship in another architecture"
         },
         "sequence-number": {
           "type": "integer",
