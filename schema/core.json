@@ -56,7 +56,15 @@
           "type": "object",
           "properties": {
             "detailed-architecture": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "if": {
+                "pattern": "#"
+              },
+              "then": {
+                "$ref": "#/defs/calm-ref"
+              },
+              "description": "URL or path to a child architecture elaborating this node, or a <document-reference>#<unique-id> reference to the canonical peer node."
             },
             "required-pattern": {
               "type": "string"
@@ -302,6 +310,16 @@
           "type": "object",
           "additionalProperties": true
         }
+      ]
+    },
+    "calm-ref": {
+      "type": "string",
+      "description": "Reference (<document-reference>#<unique-id>) to an element in another CALM document.",
+      "pattern": "^[^#\\s]+#[^#/\\s][^#\\s]*$",
+      "examples": [
+        "./trading-system.arch.json#web-gui",
+        "trading-system#web-gui",
+        "https://calm.example.com/calm/namespaces/trading/architectures/orders/versions/1.0.0#web-gui"
       ]
     }
   }
